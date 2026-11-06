@@ -247,6 +247,8 @@ sub FORMAT_query {
 		$self->print("\n");
 	}
 
+	$self->qout("Session enctypes:", join(', ', map { $enctypes{$_} // $_ }
+	    @{$ret->{session_enctypes} // []}) || '(from keys)');
 	$self->print("Number of keys: " . scalar(@{$ret->{keys}}) . "\n");
 	for my $k (sort { $a->{kvno} <=> $b->{kvno} } @{$ret->{keys}}) {
 		my $enctype = $k->{enctype};

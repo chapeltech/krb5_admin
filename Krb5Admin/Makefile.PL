@@ -67,7 +67,7 @@ if ($HAVE eq '-DHAVE_MIT') {
 $args{CCFLAGS}	= $Config{ccflags} . " " . $HAVE;
 $args{LIBS}	= "-L${KRB5LIBDIR} -Wl,-R${KRB5LIBDIR} ";
 
-$args{LIBS} .= "-lkrb5 -lkadm5srv";
+$args{LIBS} .= "-lkrb5 -lkadm5srv -lhdb";
 
 $args{clean} = { FILES => "C_wrap.c C.pm sha.h sha-private.h hkdf.c " .
 			  "hmac.c sha1.c sha224-256.c sha384-512.c  " .

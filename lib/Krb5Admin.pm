@@ -423,12 +423,15 @@ number of network round trips.
 Will return a hash reference containing various attributes about
 the named principal.  The keys will include: principal, keys,
 last_pwd_change, policy, mod_date, pw_expiration, max_life, mod_name,
-princ_expire_time, mkvno, kvno, max_renewable_life and attributes.
-All of these values will be scalars with the exception of keys and
-attributes.  keys is an array reference of hash references containing
-keys: enctype, kvno.  It is important to note that keys does not
-actually contain the keys---to obtain the keys, the fetch method
-must be used.  attributes is an array reference containing the list
+princ_expire_time, mkvno, kvno, max_renewable_life, attributes and
+session_enctypes.
+All of these values will be scalars with the exception of keys,
+attributes and session_enctypes.  keys is an array reference of hash
+references containing keys: enctype, kvno.  It is important to note that
+keys does not actually contain the keys---to obtain the keys, the fetch method
+must be used.  C<session_enctypes> is an array of supported session-key
+enctype numbers; an empty array means to infer support from the stored keys.
+attributes is an array reference containing the list
 of attributes that are set of the principal, e.g. +needchange.
 
 =item $kmdb->enable(PRINCIPAL)

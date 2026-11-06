@@ -84,7 +84,7 @@ krb5_query_princ(krb5_context ctx, kadm5_handle hndl, char *in)
 
 	K5BAIL(krb5_parse_name(ctx, in, &princ));
 	K5BAIL(kadm5_get_principal(hndl, princ, &dprinc,
-	    KADM5_PRINCIPAL_NORMAL_MASK));
+	    KADM5_PRINCIPAL_NORMAL_MASK | KADM5_TL_DATA));
 
 done:
 	if (princ)

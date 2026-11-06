@@ -8,6 +8,11 @@
 
 #include <krb5.h>
 #include <kadm5/admin.h>
+#ifdef HEIMDAL_INCLUDES_IN_KRB5
+#include <krb5/hdb_asn1.h>
+#else
+#include <hdb_asn1.h>
+#endif
 
 #ifdef HAVE_HEIMDAL
 

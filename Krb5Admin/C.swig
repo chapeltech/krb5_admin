@@ -230,6 +230,8 @@ done:
 %typemap(out) kadm5_principal_ent_rec {
 	krb5_context	 ctx;
 	HV		*hv = newHV();
+	AV		*session_enctypes = newAV();
+	krb5_tl_data	*tl;
 	char		*tmp = NULL;
 
 	krb5_init_context(&ctx);
@@ -268,6 +270,28 @@ done:
 
 	HV_STORE_IV(hv, $1, n_key_data);
 	HV_STORE_IV(hv, $1, n_tl_data);
+
+	for (tl = $1.tl_data; tl; tl = tl->tl_data_next) {
+		HDB_EncTypeList etypes = {0};
+		size_t i;
+
+		if (tl->tl_data_type != KRB5_TL_ETYPES)
+			continue;
+		if (tl->tl_data_length < 0 ||
+		    decode_HDB_EncTypeList(tl->tl_data_contents,
+		    tl->tl_data_length, &etypes, NULL))
+			croak("Invalid session enctypes in principal entry");
+		for (i = 0; i < etypes.len; i++)
+			av_push(session_enctypes, newSViv(etypes.val[i]));
+		free_HDB_EncTypeList(&etypes);
+	}
+	HV_STORE_INTERNAL_F(hv, "session_enctypes",
+	    newRV_noinc((SV*)session_enctypes));
+	while ((tl = $1.tl_data) != NULL) {
+		$1.tl_data = tl->tl_data_next;
+		free(tl->tl_data_contents);
+		free(tl);
+	}
 
 	/* these are unimplemented */
 
