@@ -525,10 +525,22 @@ sub setup_realm_spool_dir {
 		die "Will not install $what to non-root-owned directory!";
 	}
 
-	force_symlink(".", "$dir/\@$defrealm");
+	my $realm_dir = "$dir/\@$defrealm";
+	if (-d $realm_dir && !-l $realm_dir) {
+		opendir(my $dh, $realm_dir) or die "opendir($realm_dir): $!\n";
+		for my $file (grep { $_ ne '.' && $_ ne '..' } readdir($dh)) {
+			next if rename("$realm_dir/$file", "$dir/$file");
+			warn "rename($realm_dir/$file): $!\n";
+			unlink("$realm_dir/$file");
+		}
+		closedir($dh);
+		rmdir($realm_dir);
+	}
+	force_symlink(".", $realm_dir);
 
 	if ($realm ne $defrealm) {
 		$dir .= "/\@$realm";
+		unlink($dir) if -l $dir;
 		mkdir($dir, 0755);
 		chmod(0755, $dir);
 	}
