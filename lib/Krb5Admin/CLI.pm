@@ -11,6 +11,8 @@ use strict;
 use warnings;
 
 our %enctypes = (
+	0x14    => 'aes256-cts-hmac-sha384-192',
+	0x13    => 'aes128-cts-hmac-sha256-128',
 	0x12    => 'aes256-cts',
 	0x11    => 'aes128-cts',
 	0x17    => 'rc4-hmac',
