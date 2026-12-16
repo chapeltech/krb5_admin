@@ -1,5 +1,5 @@
 Name:           libkrb5admin-perl
-Version:        0.5.2
+Version:        0.5.3
 Release:        1%{?dist}
 Summary:        Perl Kerberos administration library and tools
 License:        MIT
@@ -184,6 +184,12 @@ fi
 %{_mandir}/man8/krb5_admind.8*
 
 %changelog
+* Wed Dec 16 2026 Roland C. Dowdeswell <elric@imrryr.org> - 0.5.3-1
+- Honour group membership in simple ACLs.
+- Skip prestash notifications for local inserts.
+- Handle default realm changes when installing tickets and certificates.
+- Show session enctypes in principal queries and name AES-SHA2 enctypes.
+
 * Fri Aug 14 2026 Roland C. Dowdeswell <elric@imrryr.org> - 0.5.2-1
 - Do not send a hostname when fetching prestashed tickets.
 
